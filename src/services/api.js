@@ -1,9 +1,8 @@
 import axios from "axios";
 
 // Axios instance + shared configuration.
-// JSON Server runs at http://localhost:3000
 export const api = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: "https://book-management-system-97cm.onrender.com",
   headers: {
     "Content-Type": "application/json",
   },
@@ -20,4 +19,3 @@ export const updateBook = (id, book) => api.put(`/books/${id}`, book);
 
 // Delete a book by id
 export const deleteBook = (id) => api.delete(`/books/${id}`);
-
