@@ -1,0 +1,633 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+  font-family: Inter, sans-serif;
+
+  background:
+    radial-gradient(circle at top left, rgba(79,124,255,0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(255,79,109,0.12), transparent 30%),
+    linear-gradient(135deg, #050816, #0d1224, #140d20);
+
+  color: white;
+
+  overflow-x: hidden;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page {
+  min-height: 100vh;
+  padding: 2rem 0 4rem;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+  width: 100%;
+  max-width: 1450px;
+
+  margin: auto;
+
+  padding: 2rem;
+}
+
+/* =========================
+   HERO GRID
+========================= */
+
+.heroGrid {
+  display: flex;
+
+  gap: 2rem;
+
+  align-items: flex-start;
+}
+
+.heroGrid > .panel:first-child {
+  width: 420px;
+
+  flex-shrink: 0;
+}
+
+.heroGrid > .panel:last-child {
+  flex: 1;
+
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .heroGrid {
+    flex-direction: column;
+  }
+
+  .heroGrid > .panel:first-child {
+    width: 100%;
+  }
+}
+
+/* =========================
+   PANELS
+========================= */
+
+.panel {
+  background: rgba(255,255,255,0.05);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(18px);
+
+  border-radius: 28px;
+
+  padding: 2rem;
+
+  width: 100%;
+
+  min-width: 0;
+}
+
+/* =========================
+   TITLES
+========================= */
+
+.panelTitle {
+  font-size: 2rem;
+
+  font-weight: 700;
+
+  margin-bottom: 2rem;
+
+  color: white;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form {
+  width: 100%;
+}
+
+/* =========================
+   FORM ROW
+========================= */
+
+.formRow {
+  display: flex;
+
+  gap: 1.5rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.formRow .field {
+  flex: 1;
+
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .formRow {
+    flex-direction: column;
+  }
+}
+
+/* =========================
+   FIELD
+========================= */
+
+.field {
+  width: 100%;
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.label {
+  display: block;
+
+  margin-bottom: 0.7rem;
+
+  color: #dce3ff;
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+
+  letter-spacing: 1px;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input,
+.select {
+  width: 100%;
+
+  padding: 15px 16px;
+
+  border-radius: 16px;
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  background: rgba(255,255,255,0.05);
+
+  color: white;
+
+  outline: none;
+
+  transition: all 0.3s ease;
+
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+.input:focus,
+.select:focus {
+  border-color: #5b7cff;
+
+  box-shadow: 0 0 18px rgba(91,124,255,0.35);
+
+  transform: translateY(-2px);
+}
+
+/* =========================
+   SELECT
+========================= */
+
+.selectWrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+.select {
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  -moz-appearance: none;
+
+  cursor: pointer;
+}
+
+.select option {
+  background: #111827;
+
+  color: white;
+}
+
+.selectWrapper::after {
+  content: "⌄";
+
+  position: absolute;
+
+  right: 18px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: rgba(255,255,255,0.7);
+
+  pointer-events: none;
+
+  font-size: 1.2rem;
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error {
+  margin-top: 0.5rem;
+
+  color: #ff9db0;
+
+  font-size: 0.88rem;
+}
+
+/* =========================
+   FORM ACTIONS
+========================= */
+
+.formActions {
+  display: flex;
+
+  gap: 1rem;
+
+  margin-top: 1rem;
+
+  flex-wrap: wrap;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+  border: none;
+
+  outline: none;
+
+  cursor: pointer;
+
+  padding: 14px 22px;
+
+  border-radius: 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 0.6rem;
+
+  font-size: 1rem;
+
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btnPrimary {
+  background: linear-gradient(
+    135deg,
+    #4f7cff,
+    #6b5cff
+  );
+
+  color: white;
+
+  box-shadow: 0 8px 20px rgba(79,124,255,0.35);
+}
+
+.btnSecondary {
+  background: rgba(255,255,255,0.06);
+
+  color: white;
+
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.btnDanger {
+  background: rgba(255,79,109,0.14);
+
+  color: #ffb2c0;
+
+  border: 1px solid rgba(255,79,109,0.25);
+}
+
+/* =========================
+   HELP TEXT
+========================= */
+
+.helpText {
+  margin-top: 1.5rem;
+
+  color: #c8d2ff;
+
+  font-size: 0.92rem;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.toolbar {
+  display: flex;
+
+  gap: 1rem;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  margin-bottom: 2rem;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 1.5rem;
+}
+
+/* =========================
+   BOOK CARD
+========================= */
+
+.bookCard {
+  background: rgba(255,255,255,0.05);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 24px;
+
+  padding: 1.5rem;
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-height: 320px;
+
+  transition: all 0.3s ease;
+}
+
+.bookCard:hover {
+  transform: translateY(-8px);
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.bookCard h3 {
+  font-size: 1.7rem;
+
+  line-height: 1.4;
+
+  margin-bottom: 1rem;
+
+  word-break: break-word;
+}
+
+/* =========================
+   CARD ACTIONS
+========================= */
+
+.cardActions {
+  display: flex;
+
+  gap: 1rem;
+
+  margin-top: auto;
+}
+
+.editBtn,
+.deleteBtn {
+  flex: 1;
+
+  padding: 12px;
+
+  border-radius: 14px;
+
+  border: none;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.editBtn {
+  background: rgba(79,124,255,0.15);
+
+  color: #c8d2ff;
+}
+
+.deleteBtn {
+  background: rgba(255,79,109,0.12);
+
+  color: #ffb0c0;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toastContainer {
+  position: fixed;
+
+  top: 20px;
+  right: 20px;
+
+  z-index: 9999;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  max-width: 340px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modalOverlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0.72);
+
+  backdrop-filter: blur(8px);
+
+  z-index: 999;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+}
+
+.modalContainer {
+  position: relative;
+
+  width: 100%;
+
+  max-width: 500px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.98),
+    rgba(30, 41, 59, 0.98)
+  );
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 28px;
+
+  padding: 2rem;
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.5);
+
+  text-align: center;
+}
+
+.modalClose {
+  position: absolute;
+
+  top: 16px;
+
+  right: 16px;
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  background: rgba(255,255,255,0.08);
+
+  color: rgba(255,255,255,0.75);
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.modalIcon {
+  width: 95px;
+
+  height: 95px;
+
+  margin: 0 auto 1.8rem;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: rgba(255,79,109,0.12);
+
+  color: #ffb2c0;
+
+  font-size: 2.8rem;
+}
+
+.modalTitle {
+  font-size: 2.2rem;
+
+  font-weight: 700;
+
+  margin-bottom: 1rem;
+}
+
+.modalDescription {
+  color: rgba(255,255,255,0.72);
+
+  line-height: 1.8;
+
+  margin-bottom: 2rem;
+}
+
+.modalActions {
+  display: flex;
+
+  gap: 1rem;
+}
+
+.modalActions button {
+  flex: 1;
+
+  min-height: 54px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .panel {
+    padding: 1.5rem;
+  }
+
+  .panelTitle {
+    font-size: 1.6rem;
+  }
+
+  .cardActions {
+    flex-direction: column;
+  }
+
+  .modalActions {
+    flex-direction: column;
+  }
+}

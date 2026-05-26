@@ -1,0 +1,12 @@
+{
+  "books": [
+    {
+      "title": "sedrtfyg",
+      "author": "hdfhgjh",
+      "genre": "gjhj",
+      "publicationYear": 2345,
+      "id": "_98Vq5q_DUk"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
